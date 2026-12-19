@@ -12,7 +12,7 @@ jobs:
       - name: Install Tauri CLI
         run: cargo install tauri-cli --version "^2.0.0" --locked
       - name: Build
-        run: cargo tauri build --bundles none
+        run: cargo tauri build --no-bundle
         working-directory: src-tauri
       - uses: actions/upload-artifact@v4
         with:
