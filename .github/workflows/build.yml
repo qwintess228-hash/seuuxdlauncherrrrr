@@ -1,0 +1,21 @@
+name: Build Windows
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version "^2.0.0" --locked
+      - name: Build
+        run: cargo tauri build --bundles none
+        working-directory: src-tauri
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seuuxd-launcher-windows
+          path: src-tauri/target/release/seuuxd-launcher.exe
+          if-no-files-found: error
